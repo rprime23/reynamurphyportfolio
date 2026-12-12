@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <!-- Google tag (gtag.js) -->
+    <script>
+        // Delay GA load until browser is idle (or after a short fallback delay)
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+
+        function loadGA() {
+            if (window.__gaLoaded) return;
+            window.__gaLoaded = true;
+
+            var s = document.createElement('script');
+            s.async = true;
+            s.src = 'https://www.googletagmanager.com/gtag/js?id=G-SG6WP4DXBC';
+            s.onload = function () {
+                gtag('js', new Date());
+                gtag('config', 'G-SG6WP4DXBC', { anonymize_ip: true });
+            };
+            document.head.appendChild(s);
+        }
+
+        if ('requestIdleCallback' in window) {
+            requestIdleCallback(loadGA, { timeout: 2000 });
+        } else {
+            setTimeout(loadGA, 1500);
+        }
+    </script>
+
+    <script defer src="/assets/js/navbar.js"></script>
+
+    <link rel="preload" href="/assets/page_elements/navbar.html" as="fetch" crossorigin="anonymous">
+
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description"
+        content="Reyna Murphy — web developer and designer specializing in responsive UI/UX, accessible design, and modern front-end development. See some of my animation work." />
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preload" as="style"
+        href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700;900&display=swap" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700;900&display=swap"
+        media="print" onload="this.media='all'" />
+    <noscript>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700;900&display=swap" />
+    </noscript>
+
+    <!--CSS Styles -->
+    <link rel="preload" as="style" href="/assets/css/styles.css">
+    <link rel="stylesheet" href="/assets/css/styles.css">
+
+    <!-- Favicons -->
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/RM_favicon_180x180.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/RM_favicon_32x32.jpg" />
+
+    <!-- Preload hero images -->
+    <link rel="preload" as="image" href="/assets/images/flourish/flourish-header.svg"
+        imagesrcset="/assets/images/flourish/flourish-header.svg" imagesizes="100vw" fetchpriority="high">
+
+    <title>Reyna Murphy - Flourish Data Visualizations</title>
+</head>
+
+<body>
+    <!-- Navbar -->
+
+    <header>
+        <div id="navbar-placeholder"></div>
+    </header>
+
+    <main>
+        <!-- Large Image / Header -->
+
+        <div class="main-page-image">
+            <img src="/assets/images/flourish/flourish-header.svg"
+                alt="Flourish data visualization dashboard" class="main-screen-img" height="420"
+                width="1200" style="width:85%; margin-top:20px;" />
+            <h1>Flourish Data Visualizations</h1>
+            <p class="project-dates">Project Dates: December 2026 - Present</p>
+        </div>
+
+        <!-- Description -->
+
+        <div class="project-desc">
+            <p>
+                This project showcases interactive data visualizations and data stories created with Flourish.
+                The work focuses on transforming raw information into clear, engaging charts that help audiences
+                understand patterns, comparisons, and key insights at a glance.
+            </p>
+
+            <p>
+                Each visualization pairs purposeful data design with concise narrative context. The collection
+                explores how layout, color, animation, labels, and accessibility choices can improve comprehension
+                across bar charts, rankings, timelines, and story-style presentations.
+            </p>
+
+            <p>
+                The project is intended as a growing portfolio of reusable visual techniques, with every embed
+                organized for responsive display and easy navigation between different data stories.
+            </p>
+        </div>
+
+        <section class="flourish-slider" aria-label="Flourish visualizations">
+            <div class="flourish-slider-viewport">
+                <div class="flourish-slide active" role="group" aria-label="Visualization 1">
+                    <div class="flourish-embed-slot">
+                        <!-- Paste the complete Flourish embed HTML here for visualization 1. -->
+                        <div class="flourish-embed flourish-chart" data-src="story/3881839"><script src="https://public.flourish.studio/resources/embed.js"></script><noscript><img src="https://public.flourish.studio/story/3881839/thumbnail" width="100%" alt="visualization" /></noscript></div>
+                    </div>
+                </div>
+
+                <div class="flourish-slide" role="group" aria-label="Visualization 2">
+                    <div class="flourish-embed-slot">
+                        <!-- Paste the complete Flourish embed HTML here for visualization 2. -->
+                        <div class="flourish-embed flourish-chart" data-src="story/3881815"><script src="https://public.flourish.studio/resources/embed.js"></script><noscript><img src="https://public.flourish.studio/story/3881815/thumbnail" width="100%" alt="visualization" /></noscript></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flourish-slider-controls">
+                <button class="flourish-slider-button" type="button" data-flourish-prev
+                    aria-label="Previous visualization">&#10094;</button>
+                <div class="flourish-slider-dots" aria-label="Choose a visualization"></div>
+                <button class="flourish-slider-button" type="button" data-flourish-next
+                    aria-label="Next visualization">&#10095;</button>
+            </div>
+        </section>
+
+    </main>
+
+    <footer></footer>
+
+    <!-- Website scripts -->
+    <script src="/assets/js/app.js" defer></script>
+
+</body>
+
+</html>

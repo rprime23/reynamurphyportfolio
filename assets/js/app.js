@@ -33,6 +33,10 @@ document.addEventListener("DOMContentLoaded", () => {
   if (document.getElementById("img-change")) {
     setupHumanImageSlider();
   }
+
+  if (document.querySelector(".flourish-slider")) {
+    setupFlourishSlider();
+  }
 });
 
 /* ===============================
@@ -89,6 +93,57 @@ function setupHumanImageSlider() {
   }
 
   setInterval(changeImageSrc, 3000);
+}
+
+function setupFlourishSlider() {
+  const slider = document.querySelector(".flourish-slider");
+  if (!slider) return;
+
+  const slides = Array.from(slider.querySelectorAll(".flourish-slide"));
+  const dotsContainer = slider.querySelector(".flourish-slider-dots");
+  const previousButton = slider.querySelector("[data-flourish-prev]");
+  const nextButton = slider.querySelector("[data-flourish-next]");
+  let currentSlide = 0;
+
+  if (!slides.length || !dotsContainer) return;
+
+  slides.forEach((_, index) => {
+    const dot = document.createElement("button");
+    dot.type = "button";
+    dot.className = "flourish-slider-dot";
+    dot.setAttribute("aria-label", `Show visualization ${index + 1}`);
+    dot.addEventListener("click", () => showSlide(index));
+    dotsContainer.appendChild(dot);
+  });
+
+  const dots = Array.from(dotsContainer.querySelectorAll(".flourish-slider-dot"));
+
+  function showSlide(index) {
+    currentSlide = (index + slides.length) % slides.length;
+
+    slides.forEach((slide, slideIndex) => {
+      const isActive = slideIndex === currentSlide;
+      slide.hidden = !isActive;
+      slide.classList.toggle("active", isActive);
+      slide.setAttribute("aria-hidden", String(!isActive));
+    });
+
+    dots.forEach((dot, dotIndex) => {
+      const isActive = dotIndex === currentSlide;
+      dot.classList.toggle("active", isActive);
+      dot.setAttribute("aria-current", isActive ? "true" : "false");
+    });
+  }
+
+  previousButton?.addEventListener("click", () => showSlide(currentSlide - 1));
+  nextButton?.addEventListener("click", () => showSlide(currentSlide + 1));
+
+  slider.addEventListener("keydown", (event) => {
+    if (event.key === "ArrowLeft") showSlide(currentSlide - 1);
+    if (event.key === "ArrowRight") showSlide(currentSlide + 1);
+  });
+
+  showSlide(0);
 }
 
 /* ===============================
